@@ -3,9 +3,9 @@ package vidframe
 import "core:c"
 
 when ODIN_OS == .Windows {
-	foreign import lib "../lib/vidframe.lib"
+	foreign import lib "lib/vidframe.lib"
 } else {
-	foreign import lib "../lib/libvidframe.a"
+	foreign import lib "lib/libvidframe.a"
 }
 
 _ :: c

@@ -1,7 +1,6 @@
 #ifndef VIDFRAME_H
 #define VIDFRAME_H
 
-#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
