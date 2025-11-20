@@ -1,25 +1,32 @@
 #ifndef VIDFRAME_H
 #define VIDFRAME_H
 
+#include <stdbool.h>
 #include <stdint.h>
+
+typedef struct VideoContext VideoContext;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-typedef struct {
-    double duration;
-    int width;
-    int height;
+// typedef struct {
+//     double duration;
+//     int width;
+//     int height;
 
-    int video_stream_index;
-    struct AVFormatContext* format_ctx;
-    struct AVCodecContext* codec_ctx;
-    struct AVStream* video_stream;
-    struct AVFrame* frame;
-    struct AVPacket* packet;
-    struct SwsContext* sws_ctx;
-} VideoContext;
+//     int video_stream_index;
+//     struct AVFormatContext* format_ctx;
+//     struct AVCodecContext* codec_ctx;
+//     struct AVStream* video_stream;
+//     struct AVFrame* frame;
+//     struct AVFrame* sw_frame;
+//     struct AVPacket* packet;
+//     struct SwsContext* sws_ctx;
+//     struct AVBufferRef* hw_device_ctx;
+//     int hw_pix_fmt;
+//     int src_pix_fmt;
+// } VideoContext;
 
 typedef struct {
     uint8_t* data;  // RGB24 pixel data (width * height * 3 bytes)
@@ -41,8 +48,13 @@ typedef enum {
     VF_ERROR_EOF = -9,
 } VfResult;
 
-VfResult vf_open(VideoContext* ctx, const char* filepath);
+VideoContext* vf_create_context();
+VfResult vf_open_file(VideoContext* ctx, const char* filepath);
+VfResult vf_open_camera(VideoContext* ctx, int device_index);
+
 void vf_close(VideoContext* ctx);
+
+// VfResult vf_open_camera(VfContext* ctx, device_index);
 
 VideoFrame* vf_create_frame(VideoContext* ctx);
 void vf_destroy_frame(VideoFrame* frame);

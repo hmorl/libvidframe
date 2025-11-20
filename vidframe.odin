@@ -10,6 +10,8 @@ when ODIN_OS == .Windows {
 
 _ :: c
 
+V_Ctx :: distinct rawptr
+
 Video_Context :: struct {
 	duration:           f64,
 	width:              c.int,
@@ -20,8 +22,12 @@ Video_Context :: struct {
 	codec_ctx:          rawptr,
 	video_stream:       rawptr,
 	frame:              rawptr,
+	sw_frame:           rawptr,
 	packet:             rawptr,
 	sws_ctx:            rawptr,
+	hw_device_ctx:      rawptr,
+	hw_pix_fmt:         c.int,
+	src_pix_fmt:        c.int,
 }
 
 Video_Frame :: struct {
@@ -55,7 +61,7 @@ foreign lib {
 	read_next_frame :: proc(ctx: ^Video_Context, frame: ^Video_Frame) -> Result ---
 	seek_frame :: proc(ctx: ^Video_Context, seconds: f64) -> Result ---
 
-	get_video_duration :: proc(ctx: ^Video_Context) -> f64 ---
+	get_duration :: proc(ctx: ^Video_Context) -> f64 ---
 	get_width :: proc(ctx: ^Video_Context) -> c.int ---
 	get_height :: proc(ctx: ^Video_Context) -> c.int ---
 
